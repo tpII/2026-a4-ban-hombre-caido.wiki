@@ -25,4 +25,19 @@ Inicialmente se asumió que el algoritmo de detección de caídas ya estaba resu
 * Se estableció que la comunicación del dispositivo se realizará a través del protocolo MQTT utilizando el modelo publicador/suscriptor.
 * Se definió el sistema de alarmas como una serie de alertas funcionales destinadas a notificar a todas aquellas personas que necesiten conocer el estado actual del usuario portador.
 
+***
+
+# 06/09/2026
+
+## Preguntas
+
+**¿Cómo es el flujo de trabajo para integrar un modelo de Edge AI (TinyML) en el ESP32 y cómo afecta a la programación del dispositivo?**
+
+Se investigó el ciclo de vida de un proyecto TinyML. Se determinó que la IA no reemplaza el código de lectura de los sensores, sino que actúa como un clasificador intermedio. El desarrollo consta de cuatro etapas fundamentales: 1) recolección de datos en bruto con el hardware para armar un dataset; 2) entrenamiento del modelo en la nube (AutoML); 3) compresión del modelo a lenguaje C++ (mediante herramientas como TensorFlow Lite Micro); y 4) despliegue en el dispositivo embebido como una librería estándar.
+
+## Avances
+
+* Se documentó el flujo de implementación de Edge AI y se identificó a Edge Impulse como la plataforma principal para el entrenamiento y optimización del modelo.
+* Se definió la estructura lógica del código final: el bucle principal se limitará a leer el sensor, entregar los datos al modelo de IA local para obtener una predicción, y, en caso de detectar una anomalía, disparar los actuadores (buzzer) y la transmisión de alertas por MQTT.
+
 ---
