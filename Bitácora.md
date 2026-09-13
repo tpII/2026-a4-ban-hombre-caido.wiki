@@ -46,9 +46,9 @@ Se investigó el ciclo de vida de un proyecto TinyML. Se determinó que la IA no
 
 ## Preguntas
 
-**¿Cómo se estructurará la arquitectura y lógica del método de detección de caídas?**
+**¿Cómo se estructurará la lógica del método de detección de caídas?**
 
-En un principio se evaluó utilizar una arquitectura basada en una máquina de estados, donde las transiciones se definían mediante la expresión matemática del sensor MPU6050 y una complementación con IA. Se pensaba que la máquina de estados aportaría mayores soluciones para evitar los falsos positivos. Sin embargo, luego de la puesta en común con el cliente, se entendió que el requerimiento apunta a un resultado más binario: "Caído" o "No caído".
+En un principio se evaluó utilizar una lógica basada en una máquina de estados, donde las transiciones se definían mediante la expresión matemática del sensor MPU6050 y una complementación con IA. Se pensaba que la máquina de estados aportaría mayores soluciones para evitar los falsos positivos. Sin embargo, luego de la puesta en común con el cliente, se entendió que el requerimiento apunta a un resultado más binario: "Caído" o "No caído".
 
 ## Avances
 
