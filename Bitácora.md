@@ -57,3 +57,16 @@ En un principio se evaluó utilizar una lógica basada en una máquina de estado
 * Se determinó que un modelo de Edge AI será el encargado de analizar y tomar decisiones sobre las zonas "grises" (situaciones dudosas o movimientos inusuales que no superen los umbrales de forma clara).
 
 ---
+# 12/09/2026
+
+## Preguntas
+
+**¿Cuáles fueron los ajustes finales aplicados al plan de proyecto y cómo se estructuró la presentación?**
+
+Se aplicaron las modificaciones sobre las observaciones recibidas del plan de proyecto, ajustando la alineación entre la problemática de adultos mayores, los requerimientos y la estrategia de detección (umbrales fijos y Edge AI en ESP32). Con el documento finalizado, se elaboró el material audiovisual y se grabó la presentación sintetizando los puntos más importantes del proyecto.
+
+## Avances
+
+* Se realizaron las últimas modificaciones sobre el documento del plan de proyecto.
+* Se realizó el vídeo de la presentación.
+* Se realizó la entrega formal del proyecto.
