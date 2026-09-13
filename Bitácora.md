@@ -40,4 +40,20 @@ Se investigó el ciclo de vida de un proyecto TinyML. Se determinó que la IA no
 * Se documentó el flujo de implementación de Edge AI y se identificó a Edge Impulse como la plataforma principal para el entrenamiento y optimización del modelo.
 * Se definió la estructura lógica del código final: el bucle principal se limitará a leer el sensor, entregar los datos al modelo de IA local para obtener una predicción, y, en caso de detectar una anomalía, disparar los actuadores (buzzer) y la transmisión de alertas por MQTT.
 
+***
+
+# 10/09/2026
+
+## Preguntas
+
+**¿Cómo se estructurará la arquitectura y lógica del método de detección de caídas?**
+
+En un principio se evaluó utilizar una arquitectura basada en una máquina de estados, donde las transiciones se definían mediante la expresión matemática del sensor MPU6050 y una complementación con IA. Se pensaba que la máquina de estados aportaría mayores soluciones para evitar los falsos positivos. Sin embargo, luego de la puesta en común con el cliente, se entendió que el requerimiento apunta a un resultado más binario: "Caído" o "No caído".
+
+## Avances
+
+* Se redefinió la arquitectura del proyecto, decidiendo descartar el enfoque de la máquina de estados.
+* Se estableció una nueva lógica de detección basada en definir umbrales fijos para identificar los escenarios extremos (caídas evidentes).
+* Se determinó que un modelo de Edge AI será el encargado de analizar y tomar decisiones sobre las zonas "grises" (situaciones dudosas o movimientos inusuales que no superen los umbrales de forma clara).
+
 ---
