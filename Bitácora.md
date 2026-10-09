@@ -63,10 +63,55 @@ En un principio se evaluó utilizar una lógica basada en una máquina de estado
 
 **¿Cuáles fueron los ajustes finales aplicados al plan de proyecto y cómo se estructuró la presentación?**
 
-Se aplicaron las modificaciones sobre las observaciones recibidas del plan de proyecto, ajustando la alineación entre la problemática de adultos mayores, los requerimientos y la estrategia de detección (umbrales fijos y Edge AI en ESP32). Con el documento finalizado, se elaboró el material audiovisual y se grabó la presentación sintetizando los puntos más importantes del proyecto.
+El profesor indicó que la IA debía incorporarse como objetivo principal del proyecto, utilizando ambos sensores. También solicitó incluir la investigación sobre las perturbaciones del BMP180 y la calibración del MPU6050, y simplificar el diagrama de comunicación MQTT.
 
 ## Avances
 
 * Se realizaron las últimas modificaciones sobre el documento del plan de proyecto.
 * Se realizó el vídeo de la presentación.
-* Se realizó la entrega formal del proyecto.
+* Se realizó la entrega formal del plan de proyecto.
+
+---
+# 17/09/2026
+
+## Preguntas
+
+**¿Cuáles fueron las correcciones sugeridas por el profesor?**
+
+Se ajustó el alcance de las especificaciones del proyecto, en especial la integración de la IA como objetivo primario y se corrigieron detalles del plan de proyecto.
+
+## Avances
+
+* Se revisaron las observaciones junto con el profesor y se aclaró el alcance esperado del proyecto.
+* Se ajustaron los objetivos y las especificaciones del plan para incorporar Edge AI como parte central de la solución.
+* Se identificaron los aspectos pendientes de investigación sobre ambos sensores y las modificaciones necesarias en el diagrama MQTT.
+
+---
+# 22/09/2026
+
+## Preguntas
+
+**¿Cómo se calibran los sensores?**
+
+El MPU6050 requiere estimar y corregir los errores de sus mediciones mediante lecturas en reposo y en una posición conocida, considerando la gravedad en el acelerómetro. El BMP180 utiliza coeficientes de calibración de fábrica para compensar sus lecturas por temperatura. Además, se puede establecer una presión inicial de referencia para estimar cambios de altura.
+
+## Avances
+
+* Se investigaron los procedimientos de calibración y referencia de ambos sensores. Se definió realizar una prueba inicial para obtener las correcciones del MPU6050 y establecer la referencia del BMP180. Queda pendiente implementar estas rutinas y comprobar las mediciones.
+
+---
+# 24/09/2026
+
+## Preguntas
+
+**¿Cómo se comprobó la comunicación MQTT del ESP32?**
+
+Se realizaron pruebas utilizando Mosquitto como broker en una notebook y la aplicación móvil MQTT Client. Se verificó el envío y la recepción de mensajes mediante la publicación y suscripción a distintos tópicos.
+
+**¿Qué entorno se utilizó para programar el ESP32 y qué dificultades surgieron?**
+
+Inicialmente se utilizó Arduino IDE y luego se migró a Visual Studio Code con la extensión PlatformIO por comodidad de trabajo. Durante la migración surgieron dificultades para integrar el código descargado de GitHub, ya que PlatformIO generaba una carpeta adicional en lugar de utilizar directamente la raíz del repositorio.
+
+## Avances
+
+Se configuró el entorno de desarrollo y se logró cargar código al ESP32. También se comprobó el funcionamiento de la comunicación MQTT mediante el envío y la recepción de mensajes. Se identificó la necesidad de ajustar la estructura del proyecto para integrar PlatformIO con el repositorio de GitHub.
