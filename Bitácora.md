@@ -164,29 +164,6 @@ Debido a las fluctuaciones ambientales observadas, se determinó que el BMP180 a
 * Se determinó que esta calibración estabiliza los datos recolectados, dejando el prototipo en condiciones para iniciar las futuras pruebas de campo controladas.
 
 ---
-# 08/10/2026
-
-## Preguntas
-
-**¿Cuáles fueron las principales correcciones de la cátedra que se debieron incorporar al Informe de Avance?**
-
-Se debieron reflejar tres modificaciones fundamentales: establecer el desarrollo de un modelo Edge AI como núcleo excluyente para la detección (integrando datos del MPU6250 y BMP180), corregir la topología de red MQTT al patrón publicador/suscriptor eliminando flechas redundantes, y documentar la utilización del módulo inercial MPU6250 provisto por la cátedra.
-
-**¿Qué estado de progreso se definió para reportar en el documento?**
-
-Se determinó reportar un cumplimiento parcial respecto al cronograma del Plan de Proyecto original. Se documentó como completado el ensamblado físico, la configuración del entorno (PlatformIO) y la calibración por software de los sensores. Sin embargo, se dejó asentado un retraso en el inicio de las pruebas de campo y la recolección de datos, definiendo esto como el problema principal a solucionar.
-
-**¿Cómo se documentó la actualización del hardware?**
-
-Se rediseñó el esquema de conexiones físicas del proyecto. Se detalló la implementación de dos buses I2C independientes desde el ESP32 (pines D21/D22 para la IMU y pines D25/D26 para el barómetro) y la asignación del pin digital D27 para el actuador sonoro (buzzer), omitiendo temporalmente el circuito de la batería.
-
-## Avances
-
-* Se inició la redacción y estructuración del Informe de Avance. 
-* Se consolidó la sección de Descripción General unificando la introducción original con los nuevos objetivos (Edge AI). 
-* Se generaron los nuevos diagramas físicos y lógicos, y se redactó la sección de Grado de Avance detallando el estado actual del código, los problemas técnicos enfrentados (migración de IDE y calibración) y la planificación a futuro para regularizar las pruebas de campo.
-
----
 
 # 08/10/2026
 
