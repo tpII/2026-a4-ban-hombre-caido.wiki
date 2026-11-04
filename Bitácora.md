@@ -170,3 +170,8 @@ Debido a las fluctuaciones ambientales observadas, se determinó que el BMP180 a
 ## Avances
 
 * Se inició la redacción del Informe de Avance.
+
+# 11/10/2026
+
+## Avances
+* Se realizaron las últimas modificaciones del informe de avance y se realizó la entrega del mismo.
