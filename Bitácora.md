@@ -175,3 +175,11 @@ Debido a las fluctuaciones ambientales observadas, se determinó que el BMP180 a
 
 ## Avances
 * Se realizaron las últimas modificaciones del informe de avance y se realizó la entrega del mismo.
+
+# 15/10/2026
+## Preguntas 
+** ¿Cuáles fueron los comentarios del informe de avance entregado?
+
+* Explicar el código a alto nivel (con nombres de funciones) sin atarse al lenguaje. Omitir el código de la web y solo explicar cómo se construyó.
+* Mantener la numeración oficial de las secciones, agregar epígrafes numerados a todas las imágenes/tablas y reemplazar el término "tiempo real" por una definición precisa.
+* Incluir un diagrama de arquitectura de software (comunicaciones y protocolos) y un esquema de hardware de conexiones con los voltajes de cada módulo.
