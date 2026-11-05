@@ -178,7 +178,7 @@ Debido a las fluctuaciones ambientales observadas, se determinó que el BMP180 a
 
 # 15/10/2026
 ## Preguntas 
-** ¿Cuáles fueron los comentarios del informe de avance entregado?
+** ¿Cuáles fueron los comentarios del informe de avance entregado? **
 
 * Explicar el código a alto nivel (con nombres de funciones) sin atarse al lenguaje. Omitir el código de la web y solo explicar cómo se construyó.
 * Mantener la numeración oficial de las secciones, agregar epígrafes numerados a todas las imágenes/tablas y reemplazar el término "tiempo real" por una definición precisa.
