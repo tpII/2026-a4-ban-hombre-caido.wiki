@@ -201,5 +201,3 @@ Al evaluar la plataforma Edge Impulse utilizando datasets de proyectos existente
 *Evaluación de datasets externos en Edge Impulse: Se probó la importación de datasets de proyectos de terceros en Edge Impulse, identificando inconsistencias en el etiquetado original al no delimitar con claridad las caídas frente a las actividades de la vida diaria.
 
 *Análisis de patrones cinemáticos: Al procesar las señales en la plataforma, las curvas gráficas obtenidas diferían de los patrones esperados para una caída real, dificultando la distinción entre eventos verdaderos y falsos positivos.
-
-![alt](url)https://media.discordapp.net/attachments/1542614972167749789/1565792324716593264/3d1a1d64-1328-4725-a1ce-08cafba4ffaa.png?ex=6aecc8bd&is=6aeb773d&hm=d75c3f705c0ea58b41b1c1d57e8d37ace8828aa28be9766f72a1c53291a02833&=&format=webp&quality=lossless
