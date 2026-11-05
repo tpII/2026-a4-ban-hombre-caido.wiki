@@ -202,4 +202,4 @@ Al evaluar la plataforma Edge Impulse utilizando datasets de proyectos existente
 
 *Análisis de patrones cinemáticos: Al procesar las señales en la plataforma, las curvas gráficas obtenidas diferían de los patrones esperados para una caída real, dificultando la distinción entre eventos verdaderos y falsos positivos.
 
-<img width="930" height="733" alt="3d1a1d64-1328-4725-a1ce-08cafba4ffaa" src="https://github.com/user-attachments/assets/8e734ddd-12b1-4115-9022-3d0f567199d0" />
+<img width="530" height="333" alt="3d1a1d64-1328-4725-a1ce-08cafba4ffaa" src="https://github.com/user-attachments/assets/8e734ddd-12b1-4115-9022-3d0f567199d0" />
