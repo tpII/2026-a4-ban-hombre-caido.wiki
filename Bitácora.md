@@ -190,3 +190,14 @@ Debido a las fluctuaciones ambientales observadas, se determinó que el BMP180 a
 
 * Se realizó el armado físico del prototipo en placa. Se llevó a cabo la soldadura e interconexión del ESP32 con los componentes del circuito (sensores y periféricos), verificando la continuidad de las conexiones y el suministro de voltaje en cada módulo.
 * Se inició la investigación sobre la lógica y el procesamiento de datos del sensor para la detección de caídas. Se exploraron distintos enfoques algorítmicos (basados en umbrales de aceleración/presión y patrones cinemáticos) para determinar la solución óptima a implementar en el dispositivo.
+
+# 29/10/2026
+## Preguntas 
+**¿Qué resultados se obtuvieron al probar la plataforma Edge Impulse con datasets externos para el desarrollo del algoritmo?**
+
+Al evaluar la plataforma Edge Impulse utilizando datasets de proyectos existentes, las pruebas arrojaron resultados insatisfactorios debido a imprecisiones en el etiquetado original de las caídas y a representaciones gráficas de las señales que no coincidieron con los patrones cinemáticos esperados. Estos resultados obligan a reevaluar la estrategia de obtención y procesamiento de datos.
+
+Avances
+Evaluación de datasets externos en Edge Impulse: Se probó la importación de datasets de proyectos de terceros en Edge Impulse, identificando inconsistencias en el etiquetado original al no delimitar con claridad las caídas frente a las actividades de la vida diaria.
+
+Análisis de patrones cinemáticos: Al procesar las señales en la plataforma, las curvas gráficas obtenidas diferían de los patrones esperados para una caída real, dificultando la distinción entre eventos verdaderos y falsos positivos.
