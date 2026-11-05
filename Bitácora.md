@@ -197,7 +197,7 @@ Debido a las fluctuaciones ambientales observadas, se determinó que el BMP180 a
 
 Al evaluar la plataforma Edge Impulse utilizando datasets de proyectos existentes, las pruebas arrojaron resultados insatisfactorios debido a imprecisiones en el etiquetado original de las caídas y a representaciones gráficas de las señales que no coincidieron con los patrones cinemáticos esperados. Estos resultados obligan a reevaluar la estrategia de obtención y procesamiento de datos.
 
-Avances
-Evaluación de datasets externos en Edge Impulse: Se probó la importación de datasets de proyectos de terceros en Edge Impulse, identificando inconsistencias en el etiquetado original al no delimitar con claridad las caídas frente a las actividades de la vida diaria.
+## Avances
+*Evaluación de datasets externos en Edge Impulse: Se probó la importación de datasets de proyectos de terceros en Edge Impulse, identificando inconsistencias en el etiquetado original al no delimitar con claridad las caídas frente a las actividades de la vida diaria.
 
-Análisis de patrones cinemáticos: Al procesar las señales en la plataforma, las curvas gráficas obtenidas diferían de los patrones esperados para una caída real, dificultando la distinción entre eventos verdaderos y falsos positivos.
+*Análisis de patrones cinemáticos: Al procesar las señales en la plataforma, las curvas gráficas obtenidas diferían de los patrones esperados para una caída real, dificultando la distinción entre eventos verdaderos y falsos positivos.
