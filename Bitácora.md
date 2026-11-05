@@ -183,3 +183,10 @@ Debido a las fluctuaciones ambientales observadas, se determinó que el BMP180 a
 * Explicar el código a alto nivel (con nombres de funciones) sin atarse al lenguaje. Omitir el código de la web y solo explicar cómo se construyó.
 * Mantener la numeración oficial de las secciones, agregar epígrafes numerados a todas las imágenes/tablas y reemplazar el término "tiempo real" por una definición precisa.
 * Incluir un diagrama de arquitectura de software (comunicaciones y protocolos) y un esquema de hardware de conexiones con los voltajes de cada módulo.
+
+# 21/10/2026
+## Preguntas 
+**¿Cuál es el estado actual de avance del proyecto con respecto al hardware y software?**
+
+* Se realizó el armado físico del prototipo en placa. Se llevó a cabo la soldadura e interconexión del ESP32 con los componentes del circuito (sensores y periféricos), verificando la continuidad de las conexiones y el suministro de voltaje en cada módulo.
+* Se inició la investigación sobre la lógica y el procesamiento de datos del sensor para la detección de caídas. Se exploraron distintos enfoques algorítmicos (basados en umbrales de aceleración/presión y patrones cinemáticos) para determinar la solución óptima a implementar en el dispositivo.
