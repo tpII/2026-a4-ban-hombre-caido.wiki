@@ -171,10 +171,14 @@ Debido a las fluctuaciones ambientales observadas, se determinó que el BMP180 a
 
 * Se inició la redacción del Informe de Avance.
 
+---
+
 # 11/10/2026
 
 ## Avances
 * Se realizaron las últimas modificaciones del informe de avance y se realizó la entrega del mismo.
+
+---
 
 # 15/10/2026
 ## Preguntas 
@@ -184,6 +188,8 @@ Debido a las fluctuaciones ambientales observadas, se determinó que el BMP180 a
 * Mantener la numeración oficial de las secciones, agregar epígrafes numerados a todas las imágenes/tablas y reemplazar el término "tiempo real" por una definición precisa.
 * Incluir un diagrama de arquitectura de software (comunicaciones y protocolos) y un esquema de hardware de conexiones con los voltajes de cada módulo.
 
+---
+
 # 21/10/2026
 ## Preguntas 
 **¿Cuál es el estado actual de avance del proyecto con respecto al hardware y software?**
@@ -191,15 +197,112 @@ Debido a las fluctuaciones ambientales observadas, se determinó que el BMP180 a
 * Se realizó el armado físico del prototipo en placa. Se llevó a cabo la soldadura e interconexión del ESP32 con los componentes del circuito (sensores y periféricos), verificando la continuidad de las conexiones y el suministro de voltaje en cada módulo.
 * Se inició la investigación sobre la lógica y el procesamiento de datos del sensor para la detección de caídas. Se exploraron distintos enfoques algorítmicos (basados en umbrales de aceleración/presión y patrones cinemáticos) para determinar la solución óptima a implementar en el dispositivo.
 
-# 29/10/2026
-## Preguntas 
-**¿Qué resultados se obtuvieron al probar la plataforma Edge Impulse con datasets externos para el desarrollo del algoritmo?**
+---
 
-Al evaluar la plataforma Edge Impulse utilizando datasets de proyectos existentes, las pruebas arrojaron resultados insatisfactorios debido a imprecisiones en el etiquetado original de las caídas y a representaciones gráficas de las señales que no coincidieron con los patrones cinemáticos esperados. Estos resultados obligan a reevaluar la estrategia de obtención y procesamiento de datos.
+# 29/10/2026
+
+## Preguntas 
+**¿Qué resultados se obtuvieron al probar la plataforma Edge Impulse con el dataset de la universidad de Málaga para el desarrollo del algoritmo?**
+
+Al evaluar la plataforma Edge Impulse utilizando el dataset UMA ADL FALL, las pruebas arrojaron resultados insatisfactorios. Se detectó una superposición masiva de características entre las clases, derivada de imprecisiones en el etiquetado original y de representaciones gráficas de las señales que no coinciden con los patrones cinemáticos esperados por nuestro hardware. Esto genera un modelo deficiente y propenso a falsos negativos, lo que nos obliga a descartar estos datos externos y reevaluar la estrategia hacia la recolección de datos propios.
+[Dataset de referencia (Figshare)](https://figshare.com/articles/dataset/UMA_ADL_FALL_Dataset_zip/4214283)
 
 ## Avances
-* Evaluación de datasets externos en Edge Impulse: Se probó la importación de datasets de proyectos de terceros en Edge Impulse, identificando inconsistencias en el etiquetado original al no delimitar con claridad las caídas frente a las actividades de la vida diaria.
+- **Evaluación de datasets externos y separabilidad de clases:** Se probó la importación del dataset de terceros en Edge Impulse. Al generar las características (*Feature explorer*), se observó una severa falta de separabilidad entre los clústeres de la clase "caída" (puntos azules) y la clase "normal" (puntos naranjas). Esta mezcla evidencia inconsistencias en el etiquetado original, al no delimitar con claridad el impacto de las caídas frente a los movimientos bruscos de las actividades de la vida diaria (ADL).
 
-* Análisis de patrones cinemáticos: Al procesar las señales en la plataforma, las curvas gráficas obtenidas diferían de los patrones esperados para una caída real, dificultando la distinción entre eventos verdaderos y falsos positivos.
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/7155bcda-2277-4c14-9b22-95aa7c3f0e56" alt="espectral features" style="width: 70%; height: auto;" />
+</div>
 
-<img width="530" height="333" alt="3d1a1d64-1328-4725-a1ce-08cafba4ffaa" src="https://github.com/user-attachments/assets/8e734ddd-12b1-4115-9022-3d0f567199d0" />
+
+- **Análisis de rendimiento y patrones cinemáticos:** Al procesar las señales y entrenar el modelo, se obtuvo una precisión global engañosa del 87.5%. Al revisar la matriz de confusión, se evidenció un desempeño inaceptable para la detección de emergencias: la clase "caída" solo logró un 68.2% de aciertos, arrojando un alarmante 31.8% de falsos negativos (caídas reales clasificadas como estado normal). Las curvas obtenidas difieren de los patrones esperados, dificultando la distinción entre eventos verdaderos y falsos positivos.
+
+<div align="center">
+  <img alt="training output" src="https://github.com/user-attachments/assets/53ae6d73-a7f2-4b7b-904c-5c51c2ebcf26" />
+</div>
+
+---
+
+# 02/11/2026
+
+## Preguntas 
+**¿Qué resultados se obtuvieron al probar la plataforma Edge Impulse con el dataset "SisFall" de la Universidad de Colombia para el desarrollo del algoritmo?**
+
+Al evaluar la plataforma Edge Impulse utilizando el dataset público SisFall, los resultados continuaron siendo inviables para su implementación en nuestro dispositivo. A pesar de contar con un volumen de datos mucho mayor (más de 17 horas de registros), la red neuronal arrojó una alta tasa de falsos positivos durante las pruebas de campo. El ESP32 clasificaba movimientos bruscos e incluso estados de reposo como caídas. Este comportamiento errático confirma que las firmas inerciales capturadas con el hardware de terceros difieren sustancialmente del comportamiento real de nuestro prototipo, descartando el uso de este dataset.
+[Dataset de referencia (SisFall)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5298771/)
+
+## Avances
+- **Evaluación del dataset SisFall y separabilidad de clases:** Se importó el nuevo conjunto de datos a Edge Impulse, procesando un total de 284,162 ventanas de entrenamiento. Al generar el Feature explorer, se volvió a evidenciar una superposición crítica entre los clústeres de la clase "caída" (azul) y "normal" (naranja). La incapacidad de separar claramente ambos estados mediante análisis espectral demuestra que los datos no son representativos para nuestro hardware específico.
+
+<img alt="spectral features" src="https://github.com/user-attachments/assets/75e368cb-7133-4cc2-80ad-ad765338bbe6" />
+
+- **Análisis de rendimiento:** El resultado del entrenamiento arrojó una precisión global del 80.1% con una pérdida (loss) de 1.18. Al analizar la matriz de confusión, se observó que la clase "normal" presentaba un preocupante 22.2% de falsos positivos (actividades rutinarias clasificadas erróneamente como caídas). Este déficit de precisión justifica el comportamiento errático observado en las pruebas de campo con el ESP32, reconfirmando la necesidad imperativa de recolectar un dataset propio.
+
+<div align="center">
+  <img width="839" height="900" alt="output training" src="https://github.com/user-attachments/assets/55784231-0a4d-490c-82e9-4c7ec06217e3" />
+</div>
+
+---
+
+# 02/11/2026
+
+## Preguntas 
+**¿Qué resultados se obtuvieron al probar la plataforma Edge Impulse con el dataset "SisFall" de la Universidad de Colombia para el desarrollo del algoritmo?**
+
+Al evaluar la plataforma Edge Impulse utilizando el dataset público SisFall, los resultados continuaron siendo inviables para su implementación en nuestro dispositivo. A pesar de contar con un volumen de datos mucho mayor (más de 17 horas de registros), la red neuronal arrojó una alta tasa de falsos positivos durante las pruebas de campo. El ESP32 clasificaba movimientos bruscos e incluso estados de reposo como caídas. Este comportamiento errático confirma que las firmas inerciales capturadas con el hardware de terceros difieren sustancialmente del comportamiento real de nuestro prototipo, descartando el uso de este dataset.
+[Dataset de referencia (SisFall)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5298771/)
+
+## Avances
+- **Evaluación del dataset SisFall y separabilidad de clases:** Se importó el nuevo conjunto de datos a Edge Impulse, procesando un total de 284,162 ventanas de entrenamiento. Al generar el Feature explorer, se volvió a evidenciar una superposición crítica entre los clústeres de la clase "caída" (azul) y "normal" (naranja). La incapacidad de separar claramente ambos estados mediante análisis espectral demuestra que los datos no son representativos para nuestro hardware específico.
+
+---
+
+# 05/11/2026
+
+## Preguntas 
+**¿Cuál fue la estrategia adoptada tras descartar los datasets externos y qué resultados iniciales se obtuvieron?**
+
+Ante la ineficacia de los datos de terceros —cuyas metodologías de prueba y hardware diferían drásticamente de nuestro entorno—, se tomó la decisión de generar un conjunto de datos (dataset) propio utilizando nuestro prototipo. Se delimitó el problema capturando una muestra inicial acotada de 20 simulaciones de acciones cotidianas (ADL) y 20 simulaciones de caídas. Tras resolver incompatibilidades de formato y magnitud en los datos de los sensores mediante scripts de Python, el modelo fue reentrenado en Edge Impulse. Al utilizar exclusivamente telemetría generada por nuestro dispositivo, el sistema logró detectar las caídas de forma correcta, validando que la arquitectura es funcional incluso con una muestra reducida.
+
+**¿Qué resultados se obtuvieron de los CSV generados con el propio hardware?**
+
+Al procesar los archivos CSV generados por el dispositivo, los resultados validaron la hipótesis del equipo: la firma inercial y barométrica del propio hardware es fundamental para un entrenamiento efectivo. A diferencia de los datasets externos, los datos propios mostraron una separabilidad de clases casi perfecta, permitiendo que la red neuronal alcanzara un 100% de precisión en la validación, sin pérdida (loss de 0.00) y eliminando por completo los falsos positivos. Este hito confirma que la arquitectura de hardware y la metodología de recolección de datos elegida son viables y efectivas para el problema.
+
+## Avances
+- **Generación de dataset propio:** Se organizó una sesión de simulaciones físicas controladas para capturar datos nativos directamente desde el ESP32, acotando el experimento inicial a 40 pruebas en total (20 caídas y 20 movimientos de la vida diaria). Esto permitió garantizar que la red neuronal aprenda de las firmas inerciales exactas que el hardware va a percibir en el entorno real.
+
+- **Preprocesamiento y corrección de magnitud (Python):** Durante el formateo de la telemetría a archivos CSV, se detectó un inconveniente crítico con las lecturas del barómetro (BMP180). Los valores absolutos de presión presentaban una magnitud demasiado grande en comparación con los datos del acelerómetro y el giroscopio, lo que podía desbalancear los pesos durante el entrenamiento de la IA. Para optimizar los tiempos de desarrollo y evitar tener que repetir las simulaciones físicas, se desarrollaron scripts en Python que procesaron los archivos CSV existentes, estandarizando el formato y ajustando la escala de los valores de presión.
+
+- **Entrenamiento y validación en Edge Impulse:** Una vez corregidos los archivos CSV, se procedió a importar los datos curados a Edge Impulse. Aprovechando las herramientas gráficas de la plataforma para la extracción de características (DSP), el modelo fue reentrenado desde cero. A diferencia de las pruebas anteriores, el sistema ahora reacciona con coherencia, demostrando que la red neuronal es capaz de aprender y clasificar eventos correctamente basándose en los datos crudos de nuestro propio hardware.
+
+- **Análisis de separabilidad de datos propios:** Una vez preprocesados e importados los CSV en Edge Impulse (760 ventanas de entrenamiento), se generaron las características espectrales. El Feature explorer demostró una clara y contundente separación entre los clústeres de la clase "caída" (puntos azules) y "no_caída" (puntos naranjas). A diferencia del dataset de Málaga y SisFall, la ausencia de superposición confirma que los datos recolectados con el ESP32 poseen la fidelidad necesaria para diferenciar un evento crítico de una actividad normal.
+
+<div align="center">
+  <img alt="espectral" src="https://github.com/user-attachments/assets/e4dfa538-e095-4c57-8471-72930b31f795" />
+</div>
+
+- **Entrenamiento y métricas de validación:** El modelo se entrenó con los nuevos datos curados y los resultados de validación arrojaron métricas ideales. La precisión global alcanzó un 100.0%, con una pérdida (loss) de 0.00.
+
+- **Matriz de confusión y rendimiento:** El análisis de la matriz de confusión refleja un 100% de exactitud tanto para la detección de caídas como para la clasificación de estados normales ("no_caída"), eliminando por completo el problema de falsos positivos que afectaba a los modelos anteriores. Adicionalmente, el rendimiento estimado en el dispositivo (On-device performance) muestra un tiempo de inferencia sumamente bajo (1 ms) y un consumo de recursos mínimo (1.4K de RAM y 15.1K de Flash), lo cual es ideal para el despliegue final en el ESP32 mediante FreeRTOS.
+
+<div align="center">
+  <img alt="output training" src="https://github.com/user-attachments/assets/d30e9a86-754d-4e89-94ce-fece6980cb68" />
+</div>
+
+## Análisis de las Pruebas de Campo
+
+Aunque las métricas de Edge Impulse muestran una precisión de validación del 100%, desde una perspectiva de ingeniería es fundamental interpretar este resultado con cautela, ya que no refleja la pericia real del modelo en un entorno de producción. A partir de las pruebas de campo en tiempo real, se extrajeron las siguientes conclusiones críticas:
+
+*   **Riesgo de sobreajuste por escasez de datos:** El 100% de acierto se obtuvo sobre un dataset sumamente pequeño (solo 40 pruebas físicas). El modelo ha aprendido a memorizar perfectamente estas firmas inerciales específicas, pero aún carece de la variabilidad necesaria para generalizar todas las formas posibles en las que una persona puede caer.
+*   **Falsos negativos en caídas de baja energía:** Durante las pruebas físicas de campo, se detectó que el sistema es muy eficaz identificando caídas abruptas, pero en ocasiones pasa por alto caídas más leves o amortiguadas (falsos negativos). Esto se debe a que la recolección de datos se realizó simulando caídas sobre un colchón a nivel del suelo; instintivamente, estas pruebas se ejecutaron con un perfil de aceleración e impacto ligeramente más pronunciado y forzado que el de una caída natural, sesgando la sensibilidad del modelo hacia impactos fuertes.
+*   **Alta especificidad en actividades cotidianas:** Por el contrario, el modelo demostró una robustez sobresaliente al no confundir movimientos normales con emergencias. Al sentarse, acostarse o agacharse, el sistema no emitió ningún falso positivo. Este éxito se atribuye a que los tiempos de grabación para las acciones cotidianas ("no_caída") fueron más prolongados que los de las caídas, proporcionándole a la red neuronal un volumen temporal de datos mucho más rico y estable para definir la línea base de normalidad.
+*   **Conclusión operativa:** El prototipo funciona y la viabilidad de la Edge AI está comprobada. No obstante, para llevar el dispositivo a una etapa de despliegue confiable en adultos mayores, el próximo paso ineludible es escalar masivamente el dataset propio, incluyendo una mayor diversidad de intensidades y tipos de caídas para calibrar correctamente la sensibilidad del algoritmo.
+
+---
+
+# 06/11/2026
+## Avances
+
+* Se inició la redacción del Informe de Avance 2.
+
+---
