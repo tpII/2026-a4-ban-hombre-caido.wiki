@@ -327,4 +327,4 @@ Se recibió la devolución del profesor sobre el informe de avance, destacando l
 # 3/12/2026
 ## Avances
 
-*  **Se realizó la demostración de detección de caídas en clase, validando el funcionamiento del sistema en vivo.
+*  Se realizó la demostración de detección de caídas en clase, validando el funcionamiento del sistema en vivo.
