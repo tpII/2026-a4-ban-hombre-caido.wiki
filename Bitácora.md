@@ -328,3 +328,19 @@ Se recibió la devolución del profesor sobre el informe de avance, destacando l
 ## Avances
 
 *  Se realizó la demostración de detección de caídas en clase, validando el funcionamiento del sistema en vivo.
+
+# 4/12/2026
+## Avances
+* Se realizó una nueva medición de latencia con el objetivo de refinar y mejorar la precisión del registro de tiempos del sistema.
+
+
+# 5/12/2026
+## Avances
+
+* Se realizó el reentrenamiento del modelo incorporando las nuevas muestras al conjunto de datos existente, con el objetivo de ampliar la variabilidad del entrenamiento y reducir el riesgo de sobreajuste.
+* Se verificó el correcto funcionamiento del sistema tras integrar el nuevo modelo, comprobando la respuesta adecuada de la clasificación.
+* Se comenzó a redactar el informe final.
+
+
+
+
