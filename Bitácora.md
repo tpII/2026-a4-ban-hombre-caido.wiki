@@ -310,3 +310,11 @@ Aunque las métricas de Edge Impulse muestran una precisión de validación del 
 ## Avances
 
 * Se realizaron las últimas modificaciones al informe y se realizó la entrega del mismo.
+
+# 12/11/2026
+## Avances
+
+* Se recibió la devolución del profesor sobre el informe de avance, destacando los siguientes puntos:
+  **Riesgo de *overfitting*:** 100% de exactitud y pérdida 0.00 en Edge Impulse (760 ventanas sobre 40 grabaciones: 20 caídas y 20 cotidianas).
+  **Latencia *end-to-end*:** Inferencia estimada de 1 ms a revisar; para el informe final medir el tiempo total desde el impacto hasta la central de monitoreo (requisito < 1 s).
+  **Redacción:** Corregir expresiones en primera persona.
