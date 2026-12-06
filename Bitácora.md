@@ -318,3 +318,10 @@ Se recibió la devolución del profesor sobre el informe de avance, destacando l
 *   **Riesgo de *overfitting*:** 100% de exactitud y pérdida 0.00 en Edge Impulse (760 ventanas sobre 40 grabaciones: 20 caídas y 20 cotidianas).
 *   **Latencia *end-to-end*:** Inferencia estimada de 1 ms a revisar; para el informe final medir el tiempo total desde el impacto hasta la central de monitoreo (requisito < 1 s).
 *   **Redacción:** Corregir expresiones en primera persona.
+
+# 24/11/2026
+## Avances
+* Se registraron 24 nuevas muestras para ampliar el conjunto de datos (12 de caídas y 12 de actividades cotidianas/no caídas), atendiendo las observaciones sobre generalización del modelo.
+* Se realizó la medición de latencia del sistema para verificar el cumplimiento de los tiempos de respuesta requeridos.
+
+
