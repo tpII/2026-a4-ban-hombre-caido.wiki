@@ -324,4 +324,7 @@ Se recibió la devolución del profesor sobre el informe de avance, destacando l
 * Se registraron 24 nuevas muestras para ampliar el conjunto de datos (12 de caídas y 12 de actividades cotidianas/no caídas), atendiendo las observaciones sobre generalización del modelo.
 * Se realizó la medición de latencia del sistema para verificar el cumplimiento de los tiempos de respuesta requeridos.
 
+# 3/12/2026
+## Avances
 
+* ** Se realizó la demostración de detección de caídas en clase, validando el funcionamiento del sistema en vivo.
