@@ -306,3 +306,7 @@ Aunque las métricas de Edge Impulse muestran una precisión de validación del 
 * Se inició la redacción del Informe de Avance 2.
 
 ---
+# 08/11/2026
+## Avances
+
+* Se realizaron las últimas modificaciones al informe y se realizó la entrega del mismo.
